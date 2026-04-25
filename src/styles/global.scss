@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------- */
+/* Global design tokens — "Elegant and Bountiful" aesthetic               */
+/* ---------------------------------------------------------------------- */
+
+:root {
+  --nb-radius: 14px;
+  --nb-radius-lg: 20px;
+  --nb-radius-xl: 28px;
+  --nb-transition: 200ms cubic-bezier(.22,.61,.36,1);
+}
+
+html, body { height: 100%; }
+
+body {
+  letter-spacing: -0.005em;
+  background-image:
+    radial-gradient(1200px 600px at 10% -10%, rgba(47,76,182,.08), transparent 60%),
+    radial-gradient(1000px 500px at 110% 20%, rgba(217,161,59,.06), transparent 60%);
+}
+
+h1, h2, h3 {
+  @apply font-display font-medium tracking-tight;
+}
+
+/* --- Component recipes ------------------------------------------------- */
+
+@layer components {
+  .nb-card {
+    @apply bg-white/85 backdrop-blur-md border border-midnight-100
+           rounded-[var(--nb-radius-lg)] shadow-nb-soft;
+    transition: transform var(--nb-transition), box-shadow var(--nb-transition);
+  }
+
+  .nb-card-hover:hover {
+    @apply shadow-nb-lift;
+    transform: translateY(-2px);
+  }
+
+  .nb-chip {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs
+           font-medium;
+  }
+
+  .nb-btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2
+           rounded-[var(--nb-radius)] font-medium
+           transition duration-150 ease-out;
+  }
+
+  .nb-btn-primary {
+    @apply nb-btn bg-midnight-800 text-white hover:bg-midnight-700
+           shadow-nb-soft;
+  }
+
+  .nb-btn-secondary {
+    @apply nb-btn bg-white text-midnight-800 border border-midnight-200
+           hover:border-midnight-400;
+  }
+
+  .nb-input {
+    @apply w-full px-3.5 py-2.5 bg-white border border-midnight-200
+           rounded-[var(--nb-radius)] text-midnight-900
+           focus:outline-none focus:border-midnight-500 focus:ring-2
+           focus:ring-midnight-200 transition;
+  }
+
+  /* Evidence pill — the "L-pill" cited in spec Acceptance Criterion #4 */
+  .nb-pill-L0a { @apply nb-chip bg-evidence-L0a/15 text-evidence-L0a; }
+  .nb-pill-L0b { @apply nb-chip bg-evidence-L0b/15 text-evidence-L0b; }
+  .nb-pill-L1  { @apply nb-chip bg-evidence-L1/15  text-evidence-L1; }
+  .nb-pill-L2  { @apply nb-chip bg-evidence-L2/15  text-evidence-L2; }
+  .nb-pill-L3  { @apply nb-chip bg-evidence-L3/15  text-evidence-L3; }
+  .nb-pill-L4  { @apply nb-chip bg-evidence-L4/15  text-evidence-L4; }
+
+  /* Band chips — composite score bands */
+  .nb-band-legacy      { @apply nb-chip bg-midnight-100 text-midnight-700; }
+  .nb-band-siloed      { @apply nb-chip bg-amber_ink-100 text-amber_ink-700; }
+  .nb-band-strategic   { @apply nb-chip bg-midnight-200 text-midnight-800; }
+  .nb-band-future      { @apply nb-chip bg-success/15 text-success; }
+}
